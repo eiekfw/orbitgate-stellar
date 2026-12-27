@@ -1,6 +1,11 @@
 # OrbitGate — On-Chain x402 Payment Firewall & Soroban Policy Vault
 
 > **Stellar Hacks: Full Orbit (2026)** · Built on **Stellar Testnet (Protocol 30)** with **Rust Soroban Smart Contracts (`soroban-sdk v30.1.0`)**, **Native XLM SAC**, and **HTTP `402 Payment Required` (x402)**
+>
+> - **Live Demo App**: https://orbitgate-stellar-klmt.vercel.app
+> - **Zero-Wait Public On-Chain Vault Auditor (Vault #4)**: https://orbitgate-stellar-klmt.vercel.app/?vault=4
+> - **Demo Video (1080p, 1:44)**: https://youtu.be/keWnUOpARvY
+> - **DoraHacks BUIDL Page**: https://dorahacks.io/build/56855
 
 **OrbitGate** lets autonomous AI agents pay per API call over Stellar's x402 protocol **without ever trusting them with uncapped wallets or principal withdrawal keys**. Every HTTP `402` invoice is cryptographically validated, rate-limited, allowlisted, replay-protected, and settled (or deterministically blocked) inside a live **Soroban smart contract** on Stellar Testnet.
 
