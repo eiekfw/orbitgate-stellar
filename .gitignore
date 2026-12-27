@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp/
+
+# Next.js
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Rust / Soroban build artifacts
+contracts/orbit-vault/target/
+contracts/orbit-vault/test_snapshots/
+*.wasm
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vercel/
+
+# Internal workspace instructions
+GEMINI.md
+HACKATHON_BRIEF.md

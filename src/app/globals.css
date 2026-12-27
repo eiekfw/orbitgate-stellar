@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ground: #0b1220;
+  --bg-panel: #111b2e;
+  --bg-elevated: #16233a;
+  --bg-inset: #0d1627;
+  --border-hairline: #1e2f4d;
+  --border-strong: #2d4670;
+  --text-primary: #ecf2f9;
+  --text-secondary: #98abc7;
+  --text-muted: #6c82a3;
+  --accent-amber: #f59e0b;
+  --accent-amber-hover: #fbbf24;
+  --signal-emerald: #10b981;
+  --signal-crimson: #f43f5e;
+  --signal-wire: #38bdf8;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), "IBM Plex Sans", system-ui, sans-serif;
+  --font-display: var(--font-display), "Space Grotesk", system-ui, sans-serif;
+  --font-mono: var(--font-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  color-scheme: dark;
+  background-color: var(--bg-ground);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+/* Subtle architectural coordinate grid behind the mission console */
+.orbital-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(30, 47, 77, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 47, 77, 0.28) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible high-contrast keyboard focus rings across all interactive controls */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+/* Modern Web Guidance: Semantic Responsive Table with Container Queries */
+.receipt-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  --col-1: "Resource";
+  --col-2: "Outcome";
+  --col-3: "Amount";
+  --col-4: "Ledger / Proof";
+  --col-5: "Invoice";
+}
+
+.receipt-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background-color: var(--bg-inset);
+}
+
+@container (width < 640px) {
+  .receipt-table,
+  .receipt-table thead,
+  .receipt-table tbody,
+  .receipt-table tr,
+  .receipt-table th,
+  .receipt-table td {
+    display: block;
+  }
+
+  .receipt-table thead {
+    display: none;
+  }
+
+  .receipt-table tbody tr {
+    margin-block-end: 0.75rem;
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.5rem;
+    background-color: var(--bg-inset);
+    padding: 0.75rem;
+  }
+
+  .receipt-table tbody th,
+  .receipt-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.35rem 0;
+    border: none;
+    text-align: right;
+  }
+
+  .receipt-table tbody th {
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-hairline);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
+    text-align: left;
+  }
+
+  .receipt-table tbody td:nth-child(2)::before {
+    content: var(--col-2);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+  .receipt-table tbody td:nth-child(3)::before {
+    content: var(--col-3);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+  .receipt-table tbody td:nth-child(4)::before {
+    content: var(--col-4);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+  .receipt-table tbody td:nth-child(5)::before {
+    content: var(--col-5);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+}
+
+/* Pulse animation strictly for active network flight states */
+@keyframes pulse-wire {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.wire-active {
+  animation: pulse-wire 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire-active {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

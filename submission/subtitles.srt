@@ -1,0 +1,90 @@
+1
+00:00:00,000 --> 00:00:04,992
+AI agents can now pay per API call on Stellar over HTTP
+402.
+
+2
+00:00:05,132 --> 00:00:11,108
+But giving an agent a raw wallet key is a blank check —
+one prompt injection can drain everything in seconds.
+
+3
+00:00:11,248 --> 00:00:17,944
+Meet OrbitGate: an on-chain x402 payment firewall
+enforced inside a live Soroban smart contract.
+
+4
+00:00:18,294 --> 00:00:24,486
+Running live on Stellar Testnet Protocol 30, one click
+funds separated Owner and Agent keys via Friendbot
+
+5
+00:00:24,626 --> 00:00:30,578
+and deploys a fifty XLM policy vault directly on
+Soroban, capping spend at two XLM per call.
+
+6
+00:00:30,928 --> 00:00:37,624
+Let's run the four-step Treasury Audit. Each paid API
+returns a genuine HTTP 402 invoice.
+
+7
+00:00:37,764 --> 00:00:45,012
+The agent settles native XLM through Soroban in seconds,
+and each endpoint verifies the on-chain receipt via RPC
+
+8
+00:00:45,152 --> 00:00:49,784
+before unlocking live FX, KYB, and RWA intelligence
+cards.
+
+9
+00:00:50,134 --> 00:00:54,454
+Now step four hits a prompt-injected rogue endpoint
+demanding five hundred XLM.
+
+10
+00:00:54,594 --> 00:01:00,042
+The Soroban VM blocks it with Error seven — Exceeds
+Per-Call Cap, leaking zero XLM.
+
+11
+00:01:00,182 --> 00:01:07,958
+In the three-frame wire inspector and Security Pen-Test, unlisted wallets,
+invoice replays, and agent withdrawal heists are all stopped cold.
+
+12
+00:01:08,308 --> 00:01:10,180
+Owners stay in control.
+
+13
+00:01:10,320 --> 00:01:16,392
+Switching to Strict mode previews in real time which
+APIs pass or trigger Error seven before committing on-chain.
+
+14
+00:01:16,532 --> 00:01:20,804
+And flipping the Emergency Circuit Breaker freezes all
+agent spending immediately.
+
+15
+00:01:21,154 --> 00:01:24,298
+Every vault includes a shareable read-only auditor link.
+
+16
+00:01:24,438 --> 00:01:32,214
+Opening Vault four reads live Soroban storage, settled receipts,
+and decoded RPC contract events straight from Stellar Testnet,
+
+17
+00:01:32,354 --> 00:01:34,970
+ready for CSV or JSON export.
+
+18
+00:01:35,320 --> 00:01:40,984
+OrbitGate brings verifiable, bounded autonomy to the
+x402 agent economy on Stellar.
+
+19
+00:01:41,124 --> 00:01:44,004
+Test our open-source Soroban contract live today.
